@@ -6,7 +6,6 @@ export function kanbanReducer(state, action) {
       return {
         ...state,
         projects: [
-          ...state.projects,
           {
             ...action.payload,
             columns: action.payload.columns.map((col) => ({
@@ -14,8 +13,23 @@ export function kanbanReducer(state, action) {
               tasks: col.tasks || [],
             })),
           },
+          ...state.projects,
         ],
       };
+    case "DELETE_PROJECT": {
+      const filteredProjects = state.projects.filter(
+        (project) => project.id !== action.payload,
+      );
+
+      return {
+        ...state,
+        projects: filteredProjects,
+        activeProjectId:
+          state.activeProjectId === action.payload
+            ? filteredProjects[0]?.id || null
+            : state.activeProjectId,
+      };
+    }
 
     case ActionTypes.SWITCH_PROJECT: {
       return {

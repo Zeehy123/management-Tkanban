@@ -28,8 +28,13 @@ export default function Board() {
     }
   }
 
-  if (!activeProject) return null;
-
+  if (!activeProject) {
+    return (
+      <div className="flex items-center justify-center h-full text-gray-400">
+        Create a board to get started!
+      </div>
+    );
+  }
   return (
     <DndContext onDragEnd={handleDragEnd}>
       <div className="flex gap-6 p-6 overflow-x-auto">

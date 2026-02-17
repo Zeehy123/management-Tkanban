@@ -10,7 +10,7 @@ export default function BoardHeader() {
   if (!activeProject) return null;
 
   return (
-    <div className="flex items-center justify-between p-6 bg-[#FFCE99]/20">
+    <div className="flex items-center justify-between p-6 bg-[#088395]/10">
       <div className="flex items-center gap-3">
         <h2 className="text-2xl font-semibold">{activeProject.name}</h2>
       </div>

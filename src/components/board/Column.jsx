@@ -14,7 +14,7 @@ export default function Column({ column, projectId }) {
     <>
       <div
         ref={setNodeRef}
-        className="bg-[#FFFDF1] rounded-xl p-4 w-72 flex-shrink-0"
+        className="bg-[#EAEFEF]/40 rounded-xl p-4 w-72 flex-shrink-0"
       >
         <div className="flex justify-between items-center mb-4">
           <h3 className="font-semibold">{column.title}</h3>

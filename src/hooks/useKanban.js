@@ -10,6 +10,12 @@ export default function useKanban() {
       payload: project,
     });
   }
+  function deleteProject(projectId) {
+    dispatch({
+      type: "DELETE_PROJECT",
+      payload: projectId,
+    });
+  }
 
   function switchProject(projectId) {
     dispatch({
@@ -41,6 +47,7 @@ export default function useKanban() {
   return {
     state,
     createProject,
+    deleteProject,
     switchProject,
     addTask,
     deleteTask,
